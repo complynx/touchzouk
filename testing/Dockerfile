@@ -11,7 +11,7 @@ RUN go test ./internal/... ./cmd/touchzouk ./testing/seed \
     && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/touchzouk ./cmd/touchzouk \
     && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/touchzouk-seed ./testing/seed
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk add --no-cache ca-certificates ffmpeg \
     && ffmpeg -version >/dev/null \
