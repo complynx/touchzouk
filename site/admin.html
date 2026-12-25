@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&amp;family=Manrope:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=25">
-  <link rel="stylesheet" href="admin.css?v=34">
+  <link rel="stylesheet" href="admin.css?v=35">
 </head>
 <body class="admin-body">
   <a class="skip-link" href="#media-form">Skip to media form</a>
@@ -26,7 +26,10 @@
   <main id="admin-main" class="admin-main">
     <header class="admin-heading">
       <div><h1>Atlas admin</h1><p>Signed in as <strong data-admin-name>administrator</strong></p></div>
-      <span class="admin-status"><i></i> Ready</span>
+      <div class="admin-tools">
+        <button type="button" class="icon-control shortcut-help" data-shortcut-help aria-haspopup="dialog" aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 7v6M8 3v.5"></path></svg></button>
+        <span class="admin-status"><i></i> Ready</span>
+      </div>
     </header>
 
     <div class="admin-workspace">
@@ -146,6 +149,31 @@
     </div>
   </main>
 
+  <dialog class="confirm-dialog shortcuts" data-shortcuts aria-labelledby="shortcuts-title">
+    <form method="dialog">
+      <header><h2 id="shortcuts-title">Keyboard shortcuts</h2><button class="quiet-button" autofocus>Close</button></header>
+      <h3>In the lyrics editor</h3>
+      <dl>
+        <dt>Ctrl + Space</dt><dd>Add a marker at the cursor</dd>
+        <dt>Ctrl + P</dt><dd>Insert a pause</dd>
+        <dt>Ctrl + ← / →<br>Ctrl + , / .</dt><dd>Move a marker by 1 s<br>Hold Shift for 10 ms</dd>
+        <dt>Backspace / Delete</dt><dd>Remove the selected marker</dd>
+        <dt>Ctrl + H</dt><dd>Collapse selected lines or expand the current section</dd>
+        <dt>Ctrl + J</dt><dd>Seek to the lyrics cursor</dd>
+      </dl>
+      <h3>Playback and timing</h3>
+      <dl>
+        <dt>Ctrl + Q</dt><dd>Play or pause the preview</dd>
+        <dt>Ctrl + L</dt><dd>Toggle live cursor for lyrics</dd>
+        <dt>Ctrl + M</dt><dd>Toggle “Shift following markers”</dd>
+        <dt>Ctrl + F</dt><dd>Toggle “Follow playhead”</dd>
+        <dt>Ctrl + + / −</dt><dd>Zoom in or out</dd>
+        <dt>Ctrl + [ / ]</dt><dd>Pan left or right</dd>
+        <dt>← / →</dt><dd>Move a focused timeline marker by 1 s. Hold Shift for 100 ms.</dd>
+      </dl>
+    </form>
+  </dialog>
+
   <dialog class="confirm-dialog" data-delete-dialog aria-labelledby="delete-title">
     <form method="dialog"><h2 id="delete-title">Delete this track?</h2><p data-delete-copy>This removes its audio, cover, waveform, and metadata.</p><div><button class="quiet-button" value="no">No</button><button class="danger-button" value="yes">Yes, delete</button></div></form>
   </dialog>
@@ -160,6 +188,6 @@
   </template>
 
   <script src="shared-ui.js?v=16"></script>
-  <script src="admin.js?v=67"></script>
+  <script src="admin.js?v=68"></script>
 </body>
 </html>

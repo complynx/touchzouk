@@ -60,6 +60,7 @@ const previewSeek = document.querySelector("[data-preview-seek]");
 const previewVolume = document.querySelector("[data-preview-volume]");
 const previewCurrent = document.querySelector("[data-preview-current]");
 const previewDuration = document.querySelector("[data-preview-duration]");
+const shortcutsDialog = document.querySelector("[data-shortcuts]");
 const deleteDialog = document.querySelector("[data-delete-dialog]");
 const tagSuggestions = document.querySelector("[data-tag-suggestions]");
 const previewCues = document.querySelector("[data-preview-cues]");
@@ -2087,6 +2088,8 @@ document.querySelectorAll("[data-timeline-action]").forEach(bindHoldAction);
 timelineFollow.addEventListener("contextmenu", (event) => event.preventDefault());
 timelineFollow.addEventListener("click", () => setPreviewSticky(!state.previewSticky));
 
+document.querySelector("[data-shortcut-help]").addEventListener("click", () => shortcutsDialog.showModal());
+
 const TIMELINE_SHORTCUTS = {
   "+": "zoom-in",
   "=": "zoom-in",
@@ -2096,7 +2099,7 @@ const TIMELINE_SHORTCUTS = {
 };
 
 document.addEventListener("keydown", (event) => {
-  if (deleteDialog.open || !event.ctrlKey || event.altKey || event.metaKey || event.defaultPrevented) return;
+  if (deleteDialog.open || shortcutsDialog.open || !event.ctrlKey || event.altKey || event.metaKey || event.defaultPrevented) return;
   const shortcutKey = event.key.toLowerCase();
   const timelineAction = TIMELINE_SHORTCUTS[event.key]
     || (event.code === "NumpadAdd" ? "zoom-in" : event.code === "NumpadSubtract" ? "zoom-out" : "");
