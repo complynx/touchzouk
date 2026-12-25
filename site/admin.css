@@ -12,6 +12,8 @@
 .admin-heading h1 { margin: 0; font-family: var(--display); font-size: clamp(1.35rem, 2vw, 1.8rem); font-weight: 500; letter-spacing: .02em; }
 .admin-heading p { margin: .2rem 0 0; color: var(--mist); font-size: .72rem; }
 .admin-heading p strong { color: var(--gold-bright); font-weight: 500; }
+.admin-tools, .shortcuts header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.shortcut-help { width: 2rem; height: 2rem; flex-basis: 2rem; }
 .admin-status { display: flex; align-items: center; gap: .42rem; color: var(--gold-dim); font-size: .65rem; }
 .admin-status i { width: .42rem; height: .42rem; border-radius: 50%; background: #83bda3; }
 .admin-workspace { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(22rem, .85fr); border: 1px solid var(--soft-rule); background: rgb(var(--panel-rgb) / .46); }
@@ -174,6 +176,10 @@
 .admin-media-row.is-dragging { position: relative; z-index: 2; border-color: var(--gold-bright); background: rgb(var(--gold-rgb) / .08); user-select: none; }
 
 .confirm-dialog { width: min(calc(100% - 2rem), 28rem); padding: 0; border: 1px solid var(--gold-dim); border-radius: .45rem; color: var(--cream); background: var(--panel); }
+.shortcuts h3 { margin: 1rem 0 .5rem; color: var(--gold-bright); font-size: .85rem; }
+.shortcuts dl { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1rem; margin: 0; font-size: .8rem; }
+.shortcuts dt { font-weight: 600; }
+.shortcuts dd { margin: 0; color: var(--mist); }
 .confirm-dialog::backdrop { background: rgb(1 7 19 / .78); }
 .confirm-dialog form { padding: 1.2rem; }
 .confirm-dialog h2 { margin: 0; font: 500 1rem var(--display); }
